@@ -1,0 +1,44 @@
+/* A classe .com-animacao exibe um elemento como bloco */
+.com-animacao {
+  display: block; /* Exibe o elemento como um bloco (visível na página) */
+}
+
+/* A classe .sem-animacao oculta um elemento */
+.sem-animacao {
+  display: none; /* Oculta o elemento da página */
+}
+
+/* Estilo para todos os elementos <svg> */
+svg {
+  width: 20rem;           /* Define a largura do SVG como 20rem */
+  height: 20rem;          /* Define a altura do SVG como 20rem */
+  animation: rotacao 2.50s infinite linear; /* Aplica a animação de rotação ao SVG */
+}
+
+/* Definição da animação chamada 'rotacao' */
+@keyframes rotacao {
+  from {
+    transform: rotate(0deg);   /* No início da animação, o SVG começa com rotação de 0 graus */
+  }
+  to {
+    transform: rotate(359deg); /* No final da animação, o SVG completa uma rotação de 360 graus */
+  }
+}
+
+/* Regras para reduzir ou desabilitar animações para usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  /* Quando o usuário prefere animações reduzidas (configuração do sistema), escondemos elementos com animação */
+  .com-animacao {
+    display: none; /* Oculta os elementos com animação */
+  }
+
+  /* Exibe os elementos sem animação */
+  .sem-animacao {
+    display: block; /* Exibe elementos sem animação */
+  }
+
+  /* Desabilita a animação do SVG */
+  svg {
+    animation: none; /* Remove a animação de rotação no SVG */
+  }
+}

@@ -1,0 +1,213 @@
+body {
+  font-family: Roboto, sans-serif; /* Define a fonte principal */
+  background: #fffaeb;             /* Cor de fundo clara */
+  color: #333;                     /* Cor padrão do texto */
+  padding: 0;                      /* Remove preenchimento padrão */
+  margin: 0;                       /* Remove margem padrão */
+  min-height: 100vh;              /* Garante altura mínima de 100% da tela */
+  font-size: 1rem;                 /* Tamanho base da fonte */
+  display: flex;                   /* Layout com Flexbox */
+  flex-direction: column;         /* Elementos em coluna (vertical) */
+}
+
+/* Cabeçalho */
+
+header {
+  position: sticky;               /* Fixa no topo ao rolar */
+  top: 0;                          /* Alinhado ao topo */
+  height: 2em;                     /* Altura inicial */
+  font-size: 20px;                 /* Tamanho do texto */
+  background-color: #2d05be;      /* Fundo azul escuro */
+  padding: 1rem;                   /* Espaçamento interno */
+  display: flex;                  /* Layout flexível (horizontal) */
+}
+
+header,
+header a,
+header a:hover,
+header a:visited {
+  color: white;                /* Cor do texto e links no header */
+  text-decoration: none;         /* Remove sublinhado dos links */
+}
+
+.titulo {
+  font-size: 2rem;                /* Título grande */
+  line-height: 1em;               /* Altura da linha igual à altura da fonte */
+  margin-left: 1rem;              /* Espaço à esquerda do título */
+}
+
+/* Menu de navegação lateral */
+
+header nav {
+  display: flex;                  /* Layout flex */
+  padding: 1rem;                  /* Espaço interno */
+  flex-direction: column;         /* Itens em coluna */
+  min-width: 16rem;               /* Largura mínima do menu */
+  max-width: 20rem;               /* Largura máxima do menu */
+  background-color: #333;         /* Fundo escuro */
+  color: white;                   /* Texto branco */
+  position: fixed;                /* Fixa na lateral da tela */
+  left: -20rem;                   /* Fora da tela à esquerda por padrão */
+  top: 0;                         /* Alinhado ao topo */
+  height: 100vh;                  /* Altura da tela toda */
+  transition: left 300ms;         /* Animação suave ao abrir */
+}
+
+.titulo-menu {
+  margin-bottom: 1rem;
+  display: flex;                  /* Layout para alinhar título e botão */
+  align-items: center;           /* Alinha verticalmente */
+}
+
+.titulo-menu span {
+  flex-grow: 1;                   /* Ocupa o espaço disponível */
+  font-size: 1.4rem;
+  line-height: 1em;
+}
+
+header nav menu {
+  display: flex;
+  flex-direction: column;        /* Lista de navegação vertical */
+  margin: 0;
+  padding: 0;
+}
+
+header nav menu li {
+  list-style-type: none;         /* Remove marcadores da lista */
+  display: flex;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;         /* Espaço entre itens */
+}
+
+.icone {
+  width: 2rem;                    /* Tamanho do botão de ícone */
+  height: 2rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;               /* desativa ou remove qualquer sombra*/
+  color: white;
+  padding: 0;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Quando o menu está aberto */
+
+body.menu {
+  overflow: hidden;              /* Impede rolagem da página */
+}
+
+body.menu header {
+  z-index: 1000;                 /* Garante que o cabeçalho fique na frente */
+}
+
+body.menu header nav {
+  left: 0;                       /* Move o menu para dentro da tela */
+}
+
+/* Fundo escuro por trás do menu aberto */
+
+.backdrop {
+  display: none;                 /* Oculto por padrão */
+  position: fixed;
+  left: 0;
+  top: 0;                        /* Alinhado ao topo */
+  width: 100vw;                  /* Largura total da janela */
+  height: 100vh;                 /* Altura total da janela */
+  background-color: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente */
+  z-index: 999;                  /* Logo abaixo do cabeçalho */
+}
+
+body.menu .backdrop {
+  display: block;                /* Mostra quando menu está ativo */
+}
+
+/* Conteúdo principal */
+
+main {
+  flex-grow: 1;                  /* Ocupa o espaço disponível */
+  display: flex;                 /* Layout flex */
+  padding: 1rem;
+}
+
+article {
+  flex-grow: 1;                  /* Artigo principal ocupa o restante do espaço */
+}
+
+/* Conteúdo lateral (inicialmente oculto) */
+
+aside {
+  display: none;
+}
+
+/* Rodapé */
+
+footer {
+  background-color: #333;        /* Fundo escuro */
+  position: sticky;
+  bottom: 0;                     /* Fixa no rodapé */
+  height: 1rem;
+  color: white;
+  padding: 0.5rem;
+  text-align: center;            /* Centraliza texto */
+}
+
+/* Layout para tablets e maiores */
+
+@media (min-width: 600px) {
+  header .menu {
+    display: none;               /* Oculta botão de menu (hambúrguer) */
+  }
+
+  .titulo {
+    margin-left: 0;
+    flex-grow: 1;                /* Ocupa espaço restante */
+  }
+
+  .titulo-menu {
+    display: none;               /* Oculta o título lateral do menu */
+  }
+
+  header nav {
+    position: relative;          /* Volta ao fluxo normal */
+    padding: 0;
+    align-self: center;
+    left: unset;
+    top: unset;                   /* Alinhado ao topo */
+    height: auto;
+    transition: unset;
+    background-color: unset;
+    min-width: unset;
+    max-width: unset;
+  }
+
+  header nav menu {
+    flex-direction: row;         /* Menu horizontal */
+  }
+
+  header nav menu li {
+    margin-bottom: 0;
+    margin-left: 1rem;           /* Espaço entre itens na horizontal */
+  }
+}
+
+/* Layout para desktops (ainda maiores) */
+
+@media (min-width: 1024px) {
+  .titulo {
+    flex-grow: 0;
+    width: 10rem;                /* Largura fixa do título */
+  }
+
+  aside {
+    display: block;              /* Mostra a barra lateral */
+    margin-left: 1rem;
+    max-width: 14rem;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+}

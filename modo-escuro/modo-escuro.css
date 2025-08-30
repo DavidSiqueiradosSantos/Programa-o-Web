@@ -1,0 +1,158 @@
+/* Definição de variáveis para cores e estilos principais */
+:root {
+  --body-bg: #ededee;             /* Cor de fundo do corpo */
+  --body-fg: #094093;             /* Cor do texto principal do corpo */
+  --border: #094093;              /* Cor das bordas */
+  --button-bg: #063a88;           /* Cor de fundo do botão */
+  --button-border: #e1e6ec;       /* Cor da borda do botão */
+  --button-fg: white;             /* Cor do texto dentro do botão */
+  --header-bg: #8b8d8f;           /* Cor de fundo do cabeçalho */
+  --header-fg: #063a88;           /* Cor do texto do cabeçalho */
+}
+
+/* Definição de variáveis para o tema escuro */
+.escuro {
+  --body-bg: #313f4a;             /* Cor de fundo do corpo (escuro) */
+  --body-fg: #a7bfd5;             /* Cor do texto principal (escuro) */
+  --border: #212a31;              /* Cor das bordas (escuro) */
+  --button-bg: #094093;           /* Cor de fundo do botão (escuro) */
+  --button-border: #062f6c;       /* Cor da borda do botão (escuro) */
+  --header-bg: #212a31;           /* Cor de fundo do cabeçalho (escuro) */
+  --header-fg: #a7bfd5;           /* Cor do texto do cabeçalho (escuro) */
+}
+
+/* Estilo geral do corpo da página */
+body {
+  font-family: Roboto, sans-serif; /* Define a fonte do corpo */
+  background: var(--body-bg);     /* Cor de fundo definida pelas variáveis */
+  color: var(--body-fg);          /* Cor do texto principal */
+  padding: 0;                     /* Remove o preenchimento padrão */
+  margin: 0;                      /* Remove a margem padrão */
+  min-height: 100vh;              /* Garante que a altura mínima seja 100% da altura da tela */
+  font-size: 1rem;                /* Define o tamanho da fonte */
+}
+
+/* Estilo para o cabeçalho da página */
+header {
+  display: flex;                  /* Usando o layout flexbox para alinhar os itens */
+  padding: 1rem;                  /* Espaçamento interno do cabeçalho */
+  flex-direction: row;            /* Itens do cabeçalho em linha */
+  background-color: var(--header-bg); /* Cor de fundo do cabeçalho (variável) */
+  color: var(--header-fg);        /* Cor do texto do cabeçalho */
+  position: sticky;               /* Cabeçalho fica fixo no topo ao rolar */
+  top: 0;                         /* Fixa o cabeçalho no topo da página */
+}
+
+/* Estilo para o título do cabeçalho */
+.titulo {
+  flex-grow: 1;                   /* Faz o título crescer para preencher o espaço */
+  font-size: 1.6rem;              /* Define o tamanho da fonte do título */
+}
+
+/* Estilo geral para os botões */
+button {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  color: black;                   /* Cor do texto do botão */
+  background-color: #fcfdfd;       /* Cor de fundo do botão */
+  border: 1px solid #e1e6ec;       /* Cor da borda */
+  border-radius: 0.25rem;          /* Bordas arredondadas */
+  font-size: 1rem;
+  border-color: #094093;
+  transition: background-color 0.3s, transform 0.2s ease; /* Suaviza a transição de cor e de transformação */
+}
+
+/* Efeito de cor ao passar o mouse sobre o botão */
+button:hover {
+  background-color: #094093;       /* Cor de fundo mais escura ao passar o mouse */
+}
+
+/* Efeito ao clicar no botão */
+button:active {
+  background-color: #5e5f61;       /* Cor de fundo quando o botão é pressionado */
+  transform: scale(0.98);          /* Diminui ligeiramente o botão para dar um efeito de pressionado */
+}
+
+/* Quando o tema escuro é ativado, as cores dos botões são alteradas */
+body.escuro button {
+  background-color: var(--button-bg); /* Cor de fundo do botão no tema escuro */
+  color: var(--button-fg);            /* Cor do texto no tema escuro */
+  border: 1px solid var(--button-border); /* Cor da borda no tema escuro */
+}
+
+/* Efeito de hover no tema escuro */
+body.escuro button:hover {
+  background-color: #080f66;          /* Cor mais escura ao passar o mouse no tema escuro */
+}
+
+/* Efeito ao clicar no botão no tema escuro */
+body.escuro button:active {
+  background-color: #212a31;            /* Cor de fundo ainda mais escura no tema escuro */
+  transform: scale(0.98);
+}
+
+
+/* Estilo para o segundo botão (caso haja mais de um botão) */
+button+button {
+  margin-top: 0.5rem;             /* Adiciona espaço entre botões */
+}
+
+/* Estilo para a área principal da página */
+main {
+  padding: 0.5rem;                /* Espaçamento interno na área principal */
+}
+
+/* Estilo para o botão de alternar o tema (muda entre claro e escuro) */
+#alterna-tema {
+  display: flex;                  /* Layout flexível para alinhar os itens */
+  align-items: center;            /* Alinha verticalmente o conteúdo */
+  background: transparent;        /* Sem fundo */
+  border: none;                   /* Sem borda */
+  box-shadow: none;                /* Sem sombra */
+  color: var(--header-fg);        /* Cor do texto do ícone de tema */
+  padding: 0;                      /* Sem preenchimento interno */
+  flex-shrink: 0;                  /* O botão não encolhe */
+}
+
+/* Estilo para o nome do tema */
+#nome-tema {
+  margin-right: 1rem;              /* Espaço à direita do nome do tema */
+}
+
+/* Estilo para o ícone do tema */
+#icone-tema {
+  width: 2rem;                    /* Largura do ícone */
+  height: 2rem;                   /* Altura do ícone */
+}
+
+#icone-tema svg {
+  width: 100%;                    /* O ícone ocupa toda a largura */
+  height: 100%;                   /* O ícone ocupa toda a altura */
+}
+
+/* Responsividade: adapta o layout para telas de tamanho médio (tablet) */
+@media (min-width: 600px) {
+  main {
+    margin: 2rem auto;             /* Margem em cima e embaixo (auto para centralizar) */
+    max-width: 520px;              /* Largura máxima do conteúdo */
+    border: 1px solid var(--border); /* Borda ao redor da área principal */
+    border-radius: 0.5rem;         /* Bordas arredondadas */
+    padding: 1rem;                 /* Maior preenchimento interno */
+  }
+
+  button {
+    width: auto;                   /* Botão não ocupa toda a largura */
+  }
+
+  button+button {
+    margin-top: 0;                 /* Remove o espaçamento entre botões */
+    margin-left: 1rem;             /* Adiciona margem à esquerda do segundo botão */
+  }
+}
+
+/* Responsividade para telas grandes (desktops) */
+@media (min-width: 1024px) {
+  main {
+    max-width: 800px;              /* Largura máxima da área principal */
+  }
+}
